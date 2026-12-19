@@ -19,18 +19,21 @@ z
 def relu(value):
   return max(0,value)
 
-print("Weighted_sum", z)
-print("Y_predict", relu(z))
 
 #tanh
 def Tanh_a(value):
   return np.tanh(value)
 
-print("Weighted_sum", z)
-print("Y_predict", np.tanh(z))
 
 #sigmoid
 def sigmoid_np(value):
   return 1 / (1 + np.exp(-value))
+
 print("Weighted_sum", z)
-print("Y_predict", 1 / (1 + np.exp(-z)))
+print("Y_predict_ReLu", relu(z))
+
+print("Weighted_sum", z)
+print("Y_predict_Tanh", np.tanh(z))
+
+print("Weighted_sum", z)
+print("Y_predict_Sigmoid", 1 / (1 + np.exp(-z)))
