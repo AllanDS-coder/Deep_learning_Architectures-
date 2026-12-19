@@ -1,0 +1,36 @@
+#@title Building a Forward Perceptron
+
+import numpy as np
+#define inputs 
+x = np.array([3,4,5,6,1,6])
+
+#define weight 
+W = np.array([0.1,0.4,0.6,6,9,0.4])
+len(x),len(W)
+
+#define bias
+b = -4
+
+z = np.sum(x@W)+ b
+z
+
+#activation function 
+#ReLU
+def relu(value):
+  return max(0,value)
+
+print("Weighted_sum", z)
+print("Y_predict", relu(z))
+
+#tanh
+def Tanh_a(value):
+  return np.tanh(value)
+
+print("Weighted_sum", z)
+print("Y_predict", np.tanh(z))
+
+#sigmoid
+def sigmoid_np(value):
+  return 1 / (1 + np.exp(-value))
+print("Weighted_sum", z)
+print("Y_predict", 1 / (1 + np.exp(-z)))
