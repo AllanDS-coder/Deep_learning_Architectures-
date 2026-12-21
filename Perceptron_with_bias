@@ -1,0 +1,36 @@
+#@title Building Simple Perceptron with a bias term
+#import numpy
+import numpy as np
+#define inputs
+x = np.array([0.3,0.5,1.9])
+
+#define weights 
+W = np.array([0.8, 0.4,-2.3])
+
+#add bias, b
+b = -0.6
+
+#perception weighted sum (linear combination| linearity)
+z= W@x + b
+z
+
+#introduce nonlinearity|Activation function
+#sigmoid
+def sigmoid_g(value):
+  return (1/(1 + np.exp(-value)))
+
+#tanh
+def tanh_g(value):
+  return np.tanh(value)
+
+#Relu
+def relu_g(value):
+  return np.maximum(0,value)
+
+y_sigmoid = sigmoid_g(z)
+y_tanh = tanh_g(z)
+y_relu = relu_g(z)
+
+print("y_predict_sigmoid", y_sigmoid, "Class 1" if y_sigmoid >= 0.5 else "Class 0")
+print("y_predict_tanh", y_tanh, "Class 1" if y_tanh >= 0 else "Class 0")
+print("y_predict_relu", y_relu, "Class 1" if y_relu > 0 else "Class 0")
