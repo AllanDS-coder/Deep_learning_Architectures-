@@ -1,0 +1,31 @@
+#@title Tanh Activation function: Python Implementation
+#hyperbolic tangent (tanh)
+#tanh activation function produces values between -1 and +1
+#It is zero-centered, most outputs are distributed around zero
+#it respects odd symmetry propert, negative gives negative and positive gives positive
+#tanh(-z) = -tanh(z)
+#used in many hidden layers and RNN
+#Most suitable than sigmoid when inputs are negative 
+#it however suffers vanishing gradient problem like sigmoid activation function
+#components include: euler's mathematical constant (e) and z (represented input)
+
+#import numpy
+import numpy as np
+
+#define function
+def tanh_activation(z):
+  return np.tanh(z)
+
+#define inputs and set random seed
+np.random.seed(123)
+
+z = np.random.randint(-10, 20, size=7)
+
+#Call function
+y_predict = tanh_activation(z)
+
+#preview outputs or predictions 
+print(y_predict)
+
+for z, y_predict in zip(z, y_predict):
+    print(f"Input: {z:>3} | Output: {y_predict:.4f}")
