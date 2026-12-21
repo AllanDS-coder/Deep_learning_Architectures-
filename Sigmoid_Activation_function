@@ -1,0 +1,28 @@
+#@title Sigmoid Activation Function: Python Implementation
+#sigmoid activation converts any real-value into values between 0 and 1
+#It is one the activation functions used in Deep learning
+#it is useful in binary classification(Class 0 and class 1)
+#components of the function
+#e which is the Euler's mathematical constant
+#z which is input to the activation function
+#y_predict which is the output
+
+#import numpy
+import numpy as np
+
+#create sigmoid function
+def sigmoid_g(z):
+  return (1/(1+ np.exp(-z)))
+
+#generate random inputs(integers) and set seed 123
+np.random.seed(123)
+z = np.random.randint(-5,8, size= 5)
+
+#execute function
+y_predict = sigmoid_g(z)
+
+#preview output 
+print(y_predict)
+
+for z, y_predict in zip(z, y_predict):
+    print(f"Input: {z:>3} | Output: {y_predict:.4f}")
