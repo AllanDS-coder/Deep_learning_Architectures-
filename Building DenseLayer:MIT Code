@@ -1,0 +1,43 @@
+#@title Building DenseLayer:MIT Code
+import torch
+import torch.nn as nn
+
+# Define our own dense layer
+class MyDenseLayer(nn.Module):
+
+    def __init__(self, input_dim, output_dim):
+        super().__init__()
+
+        # Initialize trainable weights and biases
+        self.W = nn.Parameter(
+            torch.randn(input_dim, output_dim)
+        )
+
+        self.b = nn.Parameter(
+            torch.randn(1, output_dim)
+        )
+
+    def forward(self, inputs):
+
+        # Weighted sum
+        z = torch.matmul(inputs, self.W) + self.b
+
+        # Activation
+        output = torch.sigmoid(z)
+
+        return output
+
+
+# Create a dense layer
+layer = MyDenseLayer(input_dim=3, output_dim=2)
+
+# Provide input data
+X = torch.tensor([[2.0, 3.0, 1.0]])
+
+# Forward propagation
+Y = layer(X)
+
+print("Input:", X)
+print("Weights:", layer.W)
+print("Bias:", layer.b)
+print("Output:", Y)
