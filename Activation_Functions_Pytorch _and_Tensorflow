@@ -1,0 +1,30 @@
+#@title Implementing Activation Functions in Pytorch and Tensorflow
+
+#import libraries
+import tensorflow as tf
+import torch
+import numpy as np
+
+#generate inputs
+z = np.random.uniform(-10,20, size = 10).astype(np.float32) #covert to compatible datatypes
+
+# Convert z to framework-specific tensors
+z_tf = tf.constant(z, dtype=tf.float32)
+z_torch = torch.tensor(z, dtype=torch.float32)
+
+#call activation functions on z using tensorflow
+sigmoid_output = tf.math.sigmoid(z_tf)
+tanh_output = tf.math.tanh(z_tf)
+relu_output = tf.nn.relu(z_tf)
+
+
+#call activation functions on z using pytorch
+sigmoid_output_torch = torch.sigmoid(z_torch)
+tanh_output_torch = torch.tanh(z_torch)
+relu_output_torch = torch.relu(z_torch)
+
+# Display results using zip()
+for z, sigmoid, tanh, relu in zip(
+    z, sigmoid_output_torch, tanh_output_torch, relu_output_torch
+):
+    print(f"z: {z.item():5.1f} | Sigmoid: {sigmoid.item():.4f} | Tanh: {tanh.item():.4f} | ReLU: {relu.item():.4f}")
