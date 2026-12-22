@@ -1,0 +1,39 @@
+
+import tensorflow as tf
+import numpy as np
+
+# 1. Define input data
+# 4 observations, each containing 3 input features
+X = np.array([
+    [2.0, 3.0, 1.0],
+    [1.0, 2.0, 4.0],
+    [3.0, 1.0, 2.0],
+    [4.0, 2.0, 3.0]
+], dtype=np.float32)
+
+# 2. Build a Dense Layer (Multi-output perceptron)
+# 3 input features and 2 output neurons
+dense_layer = tf.keras.layers.Dense(
+    units=2,
+    activation='sigmoid',
+    use_bias=True
+)
+
+# 3. Pass input through the layer (Forward Propagation)
+output = dense_layer(X)
+
+# 4. Display the results
+print("Input data:")
+print(X)
+
+print("\nWeight matrix:")
+print(dense_layer.kernel.numpy())
+
+print("\nBias:")
+print(dense_layer.bias.numpy())
+
+print("\nPredicted outputs:")
+print(output.numpy())
+
+print("\nOutput shape:")
+print(output.shape)
