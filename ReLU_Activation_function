@@ -1,0 +1,29 @@
+#@title Implementing ReLU in Numpy
+#ReLU, Rectified Linear Unit or function
+#produces values between 0 and 1
+#Helps reduce vanishing gradient problem
+#but suffers ReLu dead problem
+#used in hidden layers of neural networks
+#transforms negative values to 0, but positive values remained unchanged 
+
+
+#import numpy 
+import numpy as np
+
+#set seed
+np.random.seed(123)
+
+#generate random integers
+z = np.random.randint(-6,10, size = 10)
+
+#create ReLU function
+def ReLU_function(value):
+  return np.maximum(0,value)
+
+#implement function
+y_predict = ReLU_function(z)
+
+#view results
+y_predict
+for z, y_predict in zip(z, y_predict):
+    print(f"Input: {z:>3} | Output: {y_predict:.4f}")
