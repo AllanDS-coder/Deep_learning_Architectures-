@@ -1,0 +1,29 @@
+#@title Dense Neural Network: Multi-Output Perceptron
+
+#import dependencies
+import numpy as np
+
+#define inputs 
+X = np.array([4,6,9])
+
+#define weights of neurons or hidden layers
+
+W = np.array([
+    [2,4,5], 
+    [-1,5,-3],
+    [1,-4,1]])
+
+#define bias of each neuron
+b = np.array([1,-1,4])
+
+#compute weighted sums
+z = W @ X + b
+
+#apply tanh activation function 
+
+y_predict = np.tanh(z)
+
+print("Weighted sum", z)
+print("output:", y_predict)
+for z,y_predict in zip(z,y_predict):
+   print(f"Input: {z:>3} | Output: {y_predict:.4f}")
